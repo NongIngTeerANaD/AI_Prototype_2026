@@ -1,1 +1,1 @@
-# AI_Prototypr_2026
+# AI_Prototype_2026
