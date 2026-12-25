@@ -1,5 +1,4 @@
-from flask import Flask, flash, redirect, request, render_template, make_response, url_for
-import json
+from flask import Flask, flash, redirect, request, render_template, make_response, url_for, jsonifyimport json
 import sys
 
 app = Flask(__name__)
@@ -111,6 +110,21 @@ def web_service_API_GET():
     name = request.args.get('name')
     print(f'the input message from GET is {msg} from {name}.')
     return f'{msg} from {name} received !'
+
+@app.route('/receive_post', methods=['POST'])
+def web_service_API_POST():
+    payload = request.data.decode("utf-8")
+    inmessage = json.loads(payload)  # แปลงข้อความเป็น json
+
+    print(inmessage)
+
+    json_data = json.dumps({'y': 'received!'})  # ส่งกลับไปว่าได้รับแล้ว
+    return json_data
+
+
+@app.route("/api/TeeranadCV")  # ส่งข้อมูล CV เป็น JSON ให้ JavaScript ดึงไปใช้
+def teeranad_cv_api():
+    return jsonify(CV)
 
 if __name__ == "__main__":
     app.run(host='0.0.0.0', debug=False, port=5003)
