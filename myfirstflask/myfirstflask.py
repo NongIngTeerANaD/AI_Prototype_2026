@@ -10,7 +10,7 @@ def helloworld():
 
 @app.route("/aiprototype")
 def HelloKKU():
-    return """<h1>AI Prototype</h1> <h2>Department of Statistics, Khon Kaen University</h1>"""
+    return """<h1>AI Prototype</h1> <h2>Department of Statistics, Khon Kaen University</h2>"""
 
 
 # ---------- CV data (แก้ไขข้อมูลได้ที่นี่ที่เดียว) ----------
@@ -105,5 +105,12 @@ def teeranad_cv():
     return render_template("cv.html", cv=CV)
 
 
-if __name__ == "__main__":   # run code
-    app.run(host='0.0.0.0',debug=True,port=5003)#host='localhost' = run on internet ,port=5001
+@app.route('/receive_get', methods=['GET'])
+def web_service_API_GET():
+    msg = request.args.get('msg')
+    name = request.args.get('name')
+    print(f'the input message from GET is {msg} from {name}.')
+    return f'{msg} from {name} received !'
+
+if __name__ == "__main__":
+    app.run(host='0.0.0.0', debug=False, port=5003)
