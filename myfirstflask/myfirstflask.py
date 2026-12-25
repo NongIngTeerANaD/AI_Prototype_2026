@@ -1,4 +1,5 @@
-from flask import Flask, flash, redirect, request, render_template, make_response, url_for, jsonifyimport json
+from flask import Flask, flash, redirect, request, render_template, make_response, url_for, jsonify
+import json
 import sys
 import json
 
