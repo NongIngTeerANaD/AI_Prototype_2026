@@ -128,5 +128,19 @@ def web_service_API_POST():
 def teeranad_cv_api():
     return jsonify(CV)
 
+messages = []
+
+
+@app.route('/send', methods=['POST'])
+def send_message():
+    data = json.loads(request.data.decode('utf-8'))
+    messages.append({'name': data.get('name'), 'msg': data.get('msg')})
+    return jsonify({'y': 'received!'})
+
+
+@app.route('/messages', methods=['GET'])
+def get_messages():
+    return jsonify(messages)
+
 if __name__ == "__main__":
     app.run(host='0.0.0.0', debug=False, port=5003)
